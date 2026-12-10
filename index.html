@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>小小棋院 · 中国象棋试听课</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">棋</span>
+        <div><strong>小小棋院</strong><span>中国象棋试听课</span></div>
+      </div>
+      <div class="course-progress">
+        <div class="progress-meta"><span>闯关进度</span><strong id="progressText">0 / 7 关</strong></div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="闯关进度" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"></div>
+      </div>
+      <button type="button" class="button reset-button" id="resetBtn"><span aria-hidden="true">↻</span> 重新开始</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="course-intro">
+      <h1>象棋启蒙闯关</h1>
+      <p>一盘棋，七道关。从认识棋盘，到走出你的第一步。</p>
+    </div>
+
+    <div class="workspace">
+      <nav class="level-panel panel" aria-labelledby="mapTitle">
+        <h2 id="mapTitle"><i class="icon route-icon" aria-hidden="true"></i>闯关地图</h2>
+        <ol class="level-list" id="levelList"></ol>
+        <button type="button" class="reference-button" id="referenceBtn"><i class="icon book-icon" aria-hidden="true"></i>棋子走法速查<span aria-hidden="true">↗</span></button>
+      </nav>
+
+      <section class="board-panel panel" aria-labelledby="levelTitle">
+        <div class="board-heading">
+          <div><p id="levelTag">第 1 关</p><h2 id="levelTitle">棋盘初探</h2></div>
+          <span class="board-mode" id="boardMode">标准开局</span>
+        </div>
+        <div id="boardPrompt"></div>
+        <div class="board-stage">
+          <div class="board-side black-side"><span></span>黑方</div>
+          <div class="wood-board" id="woodBoard">
+            <div class="file-labels black-files" id="blackFiles" aria-label="黑方路数"></div>
+            <div class="board" id="board" role="group" aria-label="中国象棋棋盘"></div>
+            <div class="file-labels red-files" id="redFiles" aria-label="红方路数"></div>
+          </div>
+          <div class="board-side red-side"><span></span>红方</div>
+        </div>
+        <div class="board-foot"><i class="icon info-icon" aria-hidden="true">i</i><p id="boardNote" aria-live="polite">红方在下，黑方在上。点击棋子可以查看它的走法。</p></div>
+      </section>
+
+      <aside class="activities" aria-label="练习和讲义">
+        <section class="task-panel panel" aria-labelledby="taskHeading">
+          <div class="panel-heading"><h2 id="taskHeading"><i class="icon target-icon" aria-hidden="true"></i>闯关任务</h2><span class="task-count" id="taskCount">1 / 3</span></div>
+          <h3 id="taskText" tabindex="-1"></h3>
+          <div id="taskOptions" class="task-options"></div>
+          <button type="button" class="hint-button" id="hintBtn" aria-expanded="false" aria-controls="hintText"><i class="icon bulb-icon" aria-hidden="true"></i>看提示</button>
+          <p class="hint-text" id="hintText" hidden></p>
+          <div class="feedback" id="feedback" role="status" aria-atomic="true"></div>
+          <button type="button" class="button next-button" id="nextBtn" disabled>下一题 <span aria-hidden="true">→</span></button>
+          <button type="button" class="previous-button" id="previousBtn" hidden>← 上一题</button>
+        </section>
+
+        <section class="lesson-panel panel" aria-labelledby="lessonTitle">
+          <div class="panel-heading"><h2><i class="icon book-icon" aria-hidden="true"></i>本关讲义</h2></div>
+          <h3 id="lessonTitle"></h3>
+          <p id="lessonText"></p>
+          <div class="lesson-note" id="lessonNote"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="referenceDialog" class="dialog">
+    <div class="dialog-heading"><h2>七类棋子走法速查</h2><button type="button" class="close-button" data-close aria-label="关闭">×</button></div>
+    <ul class="reference-list" id="referenceList"></ul>
+    <p class="dialog-note">红方先走，双方轮流落子。棋子落在交叉点上，不能吃自己的棋子；也不能让本方帅或将被对方攻击。</p>
+  </dialog>
+
+  <dialog id="resetDialog" class="dialog">
+    <h2>重新开始闯关？</h2>
+    <p>这会清除当前浏览器里的答题和通关记录。</p>
+    <div class="dialog-actions">
+      <button type="button" class="button reset-button" data-close>取消</button>
+      <button type="button" class="button action-button" id="confirmReset">重新开始</button>
+    </div>
+  </dialog>
+
+  <dialog id="completionDialog" class="dialog completion-dialog">
+    <div class="dialog-heading"><span class="completion-mark" aria-hidden="true">帅</span><button type="button" class="close-button" data-close aria-label="关闭">×</button></div>
+    <h2>恭喜，七关全通！</h2>
+    <p>你已经认识了棋盘和七类棋子，练过开局摆法、走法和吃法，也知道了「楚河汉界」背后的故事。</p>
+    <div class="dialog-actions">
+      <button type="button" class="button reset-button" data-close>返回棋盘</button>
+      <button type="button" class="button action-button" id="finishReset">再玩一次</button>
+    </div>
+  </dialog>
+
+  <script src="course.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
